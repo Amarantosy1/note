@@ -3,4 +3,5 @@
 目前已更新：
 
 - [x] missing-semester
-- [ ] CS61A
+- [x] CS61A
+- [ ] CS188
