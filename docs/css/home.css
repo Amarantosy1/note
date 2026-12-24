@@ -37,6 +37,7 @@ body[data-md-color-scheme=slate] {
   box-shadow: none;
   border-bottom: 1px solid var(--line);
 }
+.md-header__button.md-logo img { width: 1.6rem; height: 1.6rem; }
 .md-header__inner { min-height: 3.45rem; }
 .md-header__title { margin-left: .3rem; font: 650 .95rem/2.4rem var(--md-text-font); letter-spacing: -.02em; }
 .md-header__source { width: auto; margin: 0 .75rem 0 1.1rem; }
@@ -169,4 +170,17 @@ html:not([data-style=paper]) .cover em { display:none; }
 @media(max-width:43em) {
   .style-trigger { width:1.8rem; }
   .md-header__title { font-size:.87rem; }
+}
+@media (max-width: 76.234375em) {
+  .md-header label[for="__drawer"] { order: -1; }
+  .md-header .md-header__button.md-logo { display: flex; padding: .15rem; margin-inline: 0; }
+  .md-header__button.md-logo img { width: 1.4rem; height: 1.4rem; }
+}
+@media (max-width: 26em) {
+  .md-header__topic:first-child .md-ellipsis { font-size: 0; }
+  .md-header__topic:first-child .md-ellipsis::before { content: "Amarantosy"; font-size: .85rem; }
+}
+@media (max-width: 22em) {
+  .md-header .md-header__button { margin-inline: 0; }
+  .md-header__topic:first-child .md-ellipsis::before { font-size: .75rem; }
 }

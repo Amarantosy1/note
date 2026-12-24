@@ -17,8 +17,8 @@ theme:
   name: material
   custom_dir: overrides
   language: zh
-  favicon: assets/mark.svg
-  logo: assets/mark.svg
+  favicon: assets/mark.svg?v=cat
+  logo: assets/mark.svg?v=cat
   font: false
 
   features:

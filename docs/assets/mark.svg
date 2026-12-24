@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <path fill="none" stroke="#ee582c" stroke-width="5.3" d="M20 1v38M1 20h38M10.5 3.55l19 32.9M3.55 10.5l32.9 19M29.5 3.55l-19 32.9M3.55 29.5l32.9-19"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Amarantosy</title>
+  <path fill="#111116" stroke="#ffffff" stroke-width="3" paint-order="stroke" d="M5 28 6 9C6 5 7.5 4 11 6L23 15Q31 12.5 40 14.5L53 5C56 3 57.5 4 57.5 8L59 28C61 32 62 36 62 40C62 53 49 59 32 59S2 53 2 40C2 36 3 32 5 28Z"/>
+  <g fill="#ffffff">
+    <ellipse cx="22" cy="36" rx="8" ry="9"/>
+    <ellipse cx="43" cy="36" rx="8" ry="9"/>
+  </g>
+  <g fill="#111116">
+    <ellipse cx="24" cy="35" rx="3.5" ry="5.5"/>
+    <ellipse cx="45" cy="35" rx="3.5" ry="5.5"/>
+  </g>
 </svg>

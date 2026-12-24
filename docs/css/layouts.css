@@ -2,7 +2,6 @@
 html[data-style=forest] {
   body { --paper:#f5f3e9;--ink:#223a30;--muted:#526959;--line:#cbd2c2;--wash:#e8ebdd;--accent:#37725b;--link:#236047; }
   body[data-md-color-scheme=slate] { --paper:#14241e;--ink:#e9efe0;--muted:#adc6b7;--line:#375649;--wash:#233c31;--accent:#679f81;--link:#93d6ac; }
-  .md-logo img { filter:hue-rotate(125deg); }
   .notebook,.md-typeset,.md-tabs__link { font-family:Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif; }
   .md-typeset { line-height:2; font-size:17px; }
   .md-typeset h1 { text-align:center; font-weight:500; padding-bottom:.6em; border-bottom:4px double var(--line); }
@@ -49,7 +48,6 @@ html[data-style=forest] {
 html[data-style=blue] {
   body { --paper:#f7faff;--ink:#142c55;--muted:#506480;--line:#d3dff2;--wash:#e8f0ff;--accent:#3466df;--link:#244fbe; }
   body[data-md-color-scheme=slate] { --paper:#0e172b;--ink:#e2edff;--muted:#a4b7d9;--line:#263c62;--wash:#172746;--accent:#416be9;--link:#90bbff; }
-  .md-logo img { filter:hue-rotate(210deg); }
   .notebook,.md-typeset :is(h1,h2,h3),.md-tabs__link { font-family:ui-monospace,Menlo,monospace; }
   .md-main:has(.notebook) { background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:36px 36px; }
   .cover { margin-top:2.5rem; background:#112c57; color:white; border:0; border-radius:.7rem .7rem 0 0; padding:1rem 1.25rem; }
@@ -96,7 +94,6 @@ html[data-style=lilac] {
     --violet:#ded0ff;--sky:#dce8ff;--mint:#deefbb;--peach:#ffdfcd;--rose:#f7d9ed;--tile:#fff; }
   body[data-md-color-scheme=slate] { --paper:#20192e;--ink:#f6ebff;--muted:#c9b8dc;--line:#48345f;--wash:#322343;--accent:#8951be;--link:#d4afff;
     --violet:#513e76;--sky:#263e63;--mint:#37492c;--peach:#5c372b;--rose:#58304e;--tile:#2b233b; }
-  .md-logo img { filter:hue-rotate(254deg); }
   .notebook { display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:.7rem; padding-block:1.6rem; }
   .library,.subjects { display:contents; }
   .subjects h2 { display:none; }
@@ -202,7 +199,6 @@ html[data-style=press] {
 html[data-style=time] {
   body { --paper:#f4faf8;--ink:#123638;--muted:#466866;--line:#c9dedb;--wash:#e0efec;--accent:#117f76;--link:#06655c; }
   body[data-md-color-scheme=slate] { --paper:#0a1f25;--ink:#e5faf4;--muted:#a5c6c7;--line:#264850;--wash:#18383f;--accent:#65dbc9;--link:#86e9cf; }
-  .md-logo img { filter:hue-rotate(156deg); }
   .notebook { max-width:44rem; margin:auto; width:100%; }
   .cover { text-align:center; border:none; padding:2.2rem 0 1.3rem; }
   .cover h1 { margin:0; font-weight:500; font-size:clamp(1.6rem,4.3vw,2.7rem); letter-spacing:.06em; }
