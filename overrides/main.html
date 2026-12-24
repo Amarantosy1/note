@@ -18,3 +18,55 @@
     {% endif %}
   {% endfor %}
 {% endblock %}
+
+{% block extrahead %}
+  <script>
+    try { document.documentElement.dataset.style = localStorage.getItem('notebook.style') || 'paper'; } catch {}
+  </script>
+{% endblock %}
+
+{% block hero %}
+  <template id="notebook-styles">
+    <button type="button" class="style-trigger" popovertarget="style-list" aria-label="选择笔记主题" title="选择笔记主题">
+      {% include ".icons/lucide/palette.svg" %}
+    </button>
+    <div popover id="style-list" role="group" aria-label="笔记主题">
+      <strong>笔记主题</strong>
+      {% for key, name, color in [("paper","暖纸","#ee582c"),("forest","松墨","#328062"),("blue","蓝图","#3466df"),("lilac","紫藤","#9162cb")] %}
+        <button type="button" data-choice="{{ key }}" aria-pressed="false">
+          <span style="background:{{ color }}"></span>{{ name }}{% include ".icons/lucide/check.svg" %}
+        </button>
+      {% endfor %}
+    </div>
+  </template>
+  <script>
+    (() => {
+      const template = document.getElementById('notebook-styles');
+      document.querySelector('.md-header__option').before(template.content);
+      const list = document.getElementById('style-list');
+      const trigger = document.querySelector('.style-trigger');
+      function select(key) {
+        document.documentElement.dataset.style = key;
+        for (const button of list.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', button.dataset.choice === key);
+        }
+      }
+      function place() {
+        const box = trigger.getBoundingClientRect();
+        list.style.top = box.bottom + 6 + 'px';
+        list.style.left = Math.max(8, Math.min(innerWidth - 215, box.left - 75)) + 'px';
+      }
+      select(document.documentElement.dataset.style || 'paper');
+      list.addEventListener('beforetoggle', place);
+      window.addEventListener('resize', place);
+      list.onclick = event => {
+        const key = event.target.closest('button')?.dataset.choice;
+        if (!key) return;
+        select(key);
+        try { localStorage.setItem('notebook.style',key); } catch {}
+        list.hidePopover();
+        trigger.focus();
+      };
+    })();
+  </script>
+{% endblock %}
