@@ -6,6 +6,7 @@ from typing import Any
 from ruamel.yaml import YAML
 
 from .generator import expand_nav
+from .notebook import notebook_index
 
 
 def load_config(path: Path) -> Any:
@@ -21,6 +22,11 @@ def expanded_config(path: Path) -> Any:
     result = deepcopy(config)
     result["nav"] = expand_nav(result, path.parent)
     result.pop("zensical_nav", None)
+    extra = result.get("extra", {})
+    if topics := extra.get("notebook_topics"):
+        extra["notebook"] = notebook_index(
+            result["nav"], path.parent / result.get("docs_dir", "docs"), topics
+        )
     return result
 
 

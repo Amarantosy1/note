@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "partials/content.html" %}
+  {% for topic in config.extra.notebook_topics %}
+    {% if page.url == topic.path ~ "/" %}
+      <section class="section-notes" aria-label="本主题笔记">
+        <h2>本主题笔记</h2>
+        {% for note in config.extra.notebook.notes %}
+          {% if note.section == topic.path %}
+            <a href="../{{ note.url }}" class="entry">
+              <time datetime="{{ note.updated }}">{{ note.updated }}</time>
+              <span class="note-name" title="{{ note.title | e }}">{{ note.title | e }}</span>
+              {% include ".icons/lucide/arrow-up-right.svg" %}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

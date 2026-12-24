@@ -4,11 +4,6 @@ template: home.html
 hide:
   - navigation
   - toc
-home:
-  title: 不擅生长的大脑
-  subtitle: 这里是Amarantosy的笔记本
+  - footer
 ---
-## Welcome to my site！！！
-这是我的笔记本～
-在这里会记录一些我的学习笔记、读书笔记～
-在上方导航栏可以切换不同的内容
+这是我的外置大脑，收着学过的东西、读过的书，还有一些生活里的小发现。

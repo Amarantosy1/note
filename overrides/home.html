@@ -1,48 +1,48 @@
 {% extends "main.html" %}
-
+{% block tabs %}{% endblock %}
 {% block container %}
-  <div class="md-content md-content--home" data-md-component="content">
-    <section id="__skip" class="home-hero" tabindex="-1" aria-labelledby="home-title">
-      <div class="home-hero__copy">
-        <h1 id="home-title"><span class="home-title__line">不擅生长</span><span class="home-title__line">的<span class="home-brain-anchor">大脑<svg class="home-brain" viewBox="0 0 260 180" aria-hidden="true" focusable="false">
-          <path d="M130 29c-15-23-50-18-56 15-25 4-34 29-20 49-15 24 8 54 37 46 11 22 34 14 39-6 5 20 28 28 39 6 29 8 52-22 37-46 14-20 5-45-20-49-6-33-41-38-56-15Z" />
-          <path d="M130 29v104" />
-          <path d="M79 46c23 1 29 16 23 34-23-6-37 9-32 28M93 137c-9-18 1-34 19-35 14 0 18-14 18-25" />
-          <path d="M181 46c-23 1-29 16-23 34 23-6 37 9 32 28M167 137c9-18-1-34-19-35-14 0-18-14-18-25" />
-          <path d="M74 69c-10 0-18 5-23 13M186 69c10 0 18 5 23 13" />
-        </svg></span></span></h1>
-        <p>{{ page.meta.home.subtitle }}</p>
+{% set topics = config.extra.notebook_topics %}
+{% set index = config.extra.notebook %}
+<div class="md-content notebook" data-md-component="content">
+  <section class="cover" id="__skip" tabindex="-1">
+    <div>
+      <div class="eyebrow"><span></span> PERSONAL NOTEBOOK</div>
+      <h1>{{ page.meta.title }}<em>.</em></h1>
+      <div class="intro">{{ page.content }}</div>
+      <a class="random" href="{{ index.notes[0].url }}">{% include ".icons/lucide/shuffle.svg" %} 随机读一篇</a>
+    </div>
+    <nav class="orbit" aria-label="主题快捷入口">
+      <span class="core">{% include ".icons/lucide/brain.svg" %}</span>
+      {% for topic in topics %}
+        <a class="satellite" href="{{ topic.path }}/" title="{{ topic.name }}" aria-label="{{ topic.name }}" style="--i:{{ loop.index0 }}">{% include ".icons/lucide/" ~ topic.icon ~ ".svg" %}</a>
+      {% endfor %}
+    </nav>
+  </section>
+  <div class="library">
+    <nav class="subjects" aria-label="按主题浏览">
+      <h2>主题目录<small>{{ topics | length }}</small></h2>
+      {% for topic in topics %}
+      <a href="{{ topic.path }}/">{% include ".icons/lucide/" ~ topic.icon ~ ".svg" %}{{ topic.name }}<small>{{ index.counts[topic.path] }}</small></a>
+      {% endfor %}
+    </nav>
+    <section class="recent" aria-labelledby="recent-heading">
+      <h2 id="recent-heading" tabindex="-1">最近更新<small>共 {{ index.notes | length }} 篇</small></h2>
+      <div class="entries">
+        {% for note in index.notes %}
+        <a href="{{ note.url }}" class="entry">
+          <time datetime="{{ note.updated }}">{{ note.updated }}</time>
+          <span class="note-name" title="{{ note.title | e }}">{{ note.title | e }}</span>
+          {% for topic in topics %}{% if topic.path == note.section %}<span class="tag">{{ topic.name }}</span>{% endif %}{% endfor %}
+          {% include ".icons/lucide/arrow-up-right.svg" %}
+        </a>
+        {% endfor %}
       </div>
-
-      <div class="home-hero__art" aria-hidden="true">
-        <div class="home-terminal" data-home-terminal>
-          <div class="home-terminal__bar">
-            <span class="home-terminal__controls">
-              <span></span><span></span><span></span>
-            </span>
-            <span class="home-terminal__title">~/amarantosy</span>
-          </div>
-          <div class="home-terminal__screen">
-            <span class="home-terminal__command" data-ty="input" data-ty-prompt="~">render --name AMARANTOSY</span>
-            <pre class="home-terminal__logo" data-terminal-logo><span data-terminal-row> ███   █   █   ███   ████    ███   █   █  █████   ███    ████  █   █</span>
-<span data-terminal-row>█   █  ██ ██  █   █  █   █  █   █  ██  █    █    █   █  █      █   █</span>
-<span data-terminal-row>█   █  █ █ █  █   █  █   █  █   █  █ █ █    █    █   █  █       █ █ </span>
-<span data-terminal-row>█████  █ █ █  █████  ████   █████  █  ██    █    █   █   ███     █  </span>
-<span data-terminal-row>█   █  █   █  █   █  █ █    █   █  █   █    █    █   █      █    █  </span>
-<span data-terminal-row>█   █  █   █  █   █  █  █   █   █  █   █    █    █   █      █    █  </span>
-<span data-terminal-row>█   █  █   █  █   █  █   █  █   █  █   █    █     ███   ████     █  </span></pre>
-            <span class="home-terminal__ready" data-terminal-ready>ready <span class="home-terminal__cursor">█</span></span>
-          </div>
-        </div>
-      </div>
-      <a class="home-scroll-cue" href="#home-introduction" aria-label="向下滚动查看介绍">
-        {% include ".icons/octicons/chevron-down-12.svg" %}
-      </a>
+      <nav class="pager" aria-label="翻页" hidden>
+        <button type="button" aria-label="上一页">{% include ".icons/lucide/chevron-left.svg" %}</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="下一页">{% include ".icons/lucide/chevron-right.svg" %}</button>
+      </nav>
     </section>
-    {% if page.content | trim %}
-      <article id="home-introduction" class="home-introduction md-typeset">
-        {{ page.content }}
-      </article>
-    {% endif %}
   </div>
+</div>
 {% endblock %}
