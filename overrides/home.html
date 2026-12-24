@@ -6,9 +6,7 @@
 <div class="md-content notebook" data-md-component="content">
   <section class="cover" id="__skip" tabindex="-1">
     <div>
-      <div class="eyebrow"><span></span> PERSONAL NOTEBOOK</div>
-      <h1>{{ page.meta.title }}<em>.</em></h1>
-      <div class="intro">{{ page.content }}</div>
+      <h1><span class="shell-prompt" aria-hidden="true">{% include ".icons/lucide/square-terminal.svg" %}</span>{{ page.meta.title }}<em>.</em></h1>
       <a class="random" href="{{ index.notes[0].url }}">{% include ".icons/lucide/shuffle.svg" %} 随机读一篇</a>
     </div>
     <nav class="orbit" aria-label="主题快捷入口">
@@ -20,16 +18,22 @@
   </section>
   <div class="library">
     <nav class="subjects" aria-label="按主题浏览">
-      <h2>主题目录<small>{{ topics | length }}</small></h2>
+      <h2>主题目录</h2>
       {% for topic in topics %}
-      <a href="{{ topic.path }}/">{% include ".icons/lucide/" ~ topic.icon ~ ".svg" %}{{ topic.name }}<small>{{ index.counts[topic.path] }}</small></a>
+      <a href="{{ topic.path }}/" data-section="{{ topic.path }}">
+        {% include ".icons/lucide/" ~ topic.icon ~ ".svg" %}<span>{{ topic.name }}</span><small>{{ index.counts[topic.path] }}</small>
+      </a>
       {% endfor %}
     </nav>
     <section class="recent" aria-labelledby="recent-heading">
-      <h2 id="recent-heading" tabindex="-1">最近更新<small>共 {{ index.notes | length }} 篇</small></h2>
+      <div class="list-head">
+        <h2 id="recent-heading" tabindex="-1">最近更新</h2>
+        <select class="month" aria-label="按月份筛选" hidden><option value="">全部月份</option></select>
+        <button type="button" class="clear-filter" hidden>全部笔记</button>
+      </div>
       <div class="entries">
         {% for note in index.notes %}
-        <a href="{{ note.url }}" class="entry">
+        <a href="{{ note.url }}" class="entry" data-section="{{ note.section }}">
           <time datetime="{{ note.updated }}">{{ note.updated }}</time>
           <span class="note-name" title="{{ note.title | e }}">{{ note.title | e }}</span>
           {% for topic in topics %}{% if topic.path == note.section %}<span class="tag">{{ topic.name }}</span>{% endif %}{% endfor %}

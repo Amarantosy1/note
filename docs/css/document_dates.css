@@ -99,3 +99,16 @@
     transition: none;
   }
 }
+
+/* Keep the timestamp bubbles inside the reading column on narrow screens. */
+@media (max-width: 43em) {
+  .document-dates__item::before {
+    left: 0;
+    max-width: min(10rem, 58vw);
+    translate: 50% 0;
+  }
+  .document-dates__item:last-child:not(:first-child)::before {
+    left: auto;
+    right: 0;
+  }
+}

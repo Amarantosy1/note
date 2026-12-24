@@ -31,10 +31,9 @@
       {% include ".icons/lucide/palette.svg" %}
     </button>
     <div popover id="style-list" role="group" aria-label="笔记主题">
-      <strong>笔记主题</strong>
-      {% for key, name, color in [("paper","暖纸","#ee582c"),("forest","松墨","#328062"),("blue","蓝图","#3466df"),("lilac","紫藤","#9162cb")] %}
+      {% for key, name, icon in [("paper","暖纸","panels-left-right"),("forest","松墨","book-open-text"),("blue","蓝图","square-terminal"),("lilac","紫藤","layout-dashboard"),("press","活字","newspaper"),("time","年轮","calendar-days")] %}
         <button type="button" data-choice="{{ key }}" aria-pressed="false">
-          <span style="background:{{ color }}"></span>{{ name }}{% include ".icons/lucide/check.svg" %}
+          {% include ".icons/lucide/" ~ icon ~ ".svg" %}{{ name }}
         </button>
       {% endfor %}
     </div>
@@ -46,7 +45,9 @@
       const list = document.getElementById('style-list');
       const trigger = document.querySelector('.style-trigger');
       function select(key) {
+        if (![...list.querySelectorAll('button')].some(button => button.dataset.choice === key)) key = 'paper';
         document.documentElement.dataset.style = key;
+        window.dispatchEvent(new Event('notebook-style'));
         for (const button of list.querySelectorAll('button')) {
           button.setAttribute('aria-pressed', button.dataset.choice === key);
         }
@@ -54,7 +55,7 @@
       function place() {
         const box = trigger.getBoundingClientRect();
         list.style.top = box.bottom + 6 + 'px';
-        list.style.left = Math.max(8, Math.min(innerWidth - 215, box.left - 75)) + 'px';
+        list.style.right = Math.max(8, innerWidth - box.right - 60) + 'px';
       }
       select(document.documentElement.dataset.style || 'paper');
       list.addEventListener('beforetoggle', place);

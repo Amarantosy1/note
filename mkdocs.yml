@@ -151,6 +151,7 @@ nav:
 
 # extra部分
 extra:
+  generator: false
   notebook_topics:
     - {path: cs, name: 计算机科学, icon: code-xml}
     - {path: ai, name: 人工智能, icon: sparkles}
@@ -177,6 +178,7 @@ extra_css:
   - vendor/glightbox/glightbox.min.css
   - css/glightbox-overrides.css
   - css/home.css
+  - css/layouts.css
 
 # js
 extra_javascript:
