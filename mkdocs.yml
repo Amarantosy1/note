@@ -185,3 +185,4 @@ extra_javascript:
   - vendor/glightbox/glightbox.min.js
   - js/glightbox-init.js
   - js/notebook.js
+  - js/morph-cat.js
