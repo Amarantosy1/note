@@ -1,9 +1,34 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import unquote
 
 from zensical_nav.notebook import notebook_index
+from zensical_nav.yaml_config import expanded_config
+
+
+class ThemeTests(unittest.TestCase):
+    def test_shared_manifest_is_loaded_relative_to_site_config(self):
+        with TemporaryDirectory() as root:
+            config = Path(root, "mkdocs.yml")
+            Path(root, "docs").mkdir()
+            config.write_text("nav: []\nextra:\n  theme_manifest: themes.json\n")
+            themes = [["crt", "黑屏", "monitor"], ["time", "年轮", "calendar-days"]]
+            Path(root, "themes.json").write_text(json.dumps(themes))
+            self.assertEqual(expanded_config(config)["extra"]["notebook_themes"], themes)
+
+    def test_selectable_themes_have_distinct_keys_and_icons(self):
+        manifest = Path(__file__).parents[1] / "themes.json"
+        themes = json.loads(manifest.read_text(encoding="utf-8"))
+        keys = set()
+        for key, name, icon in themes:
+            self.assertRegex(key, r"^[a-z][a-z0-9-]*$")
+            self.assertRegex(icon, r"^[a-z][a-z0-9-]*$")
+            self.assertTrue(name)
+            self.assertNotIn(key, keys)
+            keys.add(key)
+        self.assertIn("crt", keys)
 
 
 class IndexTests(unittest.TestCase):

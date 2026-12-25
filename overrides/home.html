@@ -13,6 +13,9 @@
     <button type="button" class="perch" aria-label="摸摸像素小猫"><morph-cat pixel aria-hidden="true"></morph-cat></button>
     <button type="button" class="postage" aria-label="摸摸邮票小猫"><morph-cat aria-hidden="true"></morph-cat></button>
     <button type="button" class="shuttle" aria-label="切换织锦配色"><i></i><i></i><i></i></button>
+    {% include "partials/meadow.html" %}
+    <button class="edition-cat" type="button" aria-label="摸摸小猫"><i class="record"></i><morph-cat aria-hidden="true"></morph-cat></button>
+    <button class="reading-lamp" type="button" aria-label="拉灯切换明暗"><i></i><b></b></button>
     <nav class="orbit" aria-label="主题快捷入口">
       <span class="core">{% include ".icons/lucide/brain.svg" %}</span>
       {% for topic in topics %}

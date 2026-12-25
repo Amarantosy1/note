@@ -22,6 +22,13 @@
   function title(node,i=0){
     const delay=i*34;
     switch(root.dataset.style){
+      case 'cinema':return animate(node,[{clipPath:'inset(50% 0)'},{clipPath:'inset(0 0)'}],470,delay);
+      case 'index':return animate(node,[{opacity:.1,translate:'.6em 0'},{opacity:1,translate:'0 0'}],330,delay);
+      case 'lamp':return animate(node,[{color:'var(--accent)',textShadow:'0 0 .5em #ffac55'},{}],590,delay);
+      case 'meadow':return animate(node,[{opacity:.2,translate:'0 .55em'},{translate:'0 -.07em',offset:.7},{translate:'0 0'}],440,delay);
+      case 'prints':return animate(node,[{opacity:0,rotate:'3deg',scale:'1.08'},{rotate:'0deg',scale:'1'}],420,delay);
+      case 'record':return animate(node,[{opacity:0,transform:'skewX(-13deg) translateX(-.6em)'},{transform:'none'}],390,delay);
+      case 'orbit':return animate(node,[{opacity:.1,translate:i%2?'0 -.45em':'0 .45em'},{}],520,delay);
       case 'paper':return animate(node,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 -5% 0 0)'}],480,delay);
       case 'forest':return animate(node,[{opacity:.15,translate:'0 -.54em',filter:'blur(3px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],540,delay);
       case 'blue':return animate(node,[{clipPath:'inset(0 99% 0 0)'},{clipPath:'inset(0 0 0 0)'}],340,delay,'steps(12)');
@@ -40,6 +47,13 @@
       const side=i%2?1:-1;
       const play=(frames,ms,step,rank=i,easing)=>animate(el,frames,ms,rank*step,easing);
       switch(root.dataset.style){
+        case 'cinema':play([{opacity:0,transform:turn(-83),translate:'0 .55em'},{transform:'none',translate:'0 0'}],550,42);break;
+        case 'index':play([{opacity:.12,translate:(i-3)*.16+'em 0'},{opacity:1,translate:'0 0'}],620,25,Math.abs(i-3));break;
+        case 'lamp':play([{}, {color:'var(--accent)',textShadow:'0 0 .22em #ffac55'},{}],620,52,glyphs.length-i-1,'ease-in-out');break;
+        case 'meadow':play([{opacity:0,translate:'0 .44em',rotate:'9deg'},{translate:'0 -.10em',rotate:'-4deg',offset:.7},{translate:'0 0',rotate:'0deg'}],580,54);break;
+        case 'prints':play([{opacity:0,scale:'1.55',rotate:side*19+'deg'},{scale:'.94',offset:.65},{scale:'1',rotate:'0deg'}],430,47,(i*3)%glyphs.length);break;
+        case 'record':play([{opacity:0,transform:'rotate(-35deg) translateY(-.4em)'},{transform:'rotate(6deg)',offset:.7},{transform:'none'}],530,56);break;
+        case 'orbit':play([{opacity:0,translate:(i-3)*.08+'em '+Math.cos(i)*.58+'em',rotate:(i-3)*9+'deg'},{}],680,48,Math.abs(i-3));break;
         case 'paper':play([{clipPath:'inset(0 100% 0 0)',opacity:.2},{clipPath:'inset(0 -12% 0 0)',opacity:1}],320,67);break;
         case 'forest':play([{opacity:0,translate:'0 -.36em',filter:'blur(5px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],620,51,glyphs.length-i-1);break;
         case 'blue':play([{opacity:0},{opacity:1,color:'#85ffdf',offset:.1},{}],210,74);break;
@@ -68,7 +82,25 @@
     const replay=()=>{if(!live.has(glyphs[0]))wave()};
     cover.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')replay()});
     cover.addEventListener('pointerup',e=>{if(e.pointerType==='touch')replay()});
-    for(const cat of document.querySelectorAll('.perch,.postage'))cat.onclick=replay;
+    for(const cat of document.querySelectorAll('.perch,.postage,.edition-cat'))cat.onclick=replay;
+  }
+  const lamp=document.querySelector('.reading-lamp');
+  if(lamp){
+    const toggle=()=>document.getElementById(document.body.dataset.mdColorScheme==='slate'?'__palette_0':'__palette_1')?.click();
+    let start,moved;
+    lamp.onpointerdown=e=>{start=e.clientY;moved=false;lamp.setPointerCapture(e.pointerId)};
+    lamp.onpointermove=e=>{
+      if(start==null)return;
+      const d=Math.max(0,e.clientY-start);
+      if(d>6)moved=true;
+      lamp.style.setProperty('--pull',Math.min(55,d)+'px');
+    };
+    lamp.onpointerup=lamp.onpointercancel=e=>{
+      if(e.type==='pointerup'&&e.clientY-start>20)toggle();
+      start=null;lamp.style.removeProperty('--pull');
+    };
+    lamp.onclick=e=>{if(!moved||!e.detail)toggle();moved=false};
+    new MutationObserver(()=>{if(root.dataset.style==='lamp')wave()}).observe(document.body,{attributes:true,attributeFilter:['data-md-color-scheme']});
   }
   if(article && 'IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{

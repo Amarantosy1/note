@@ -122,20 +122,24 @@
   window.addEventListener('resize',paint);
   paint();
 
-  // One button shuttles between threads. Keep the choice for this site.
+  // One button shuttles between threads. Reuse the public preference when available.
   const shuttle=document.querySelector('.shuttle');
   let thread=0;
-  try { thread=[0,1,2][localStorage.getItem('loom.thread')]||0; } catch {}
+  try { thread=[0,1,2][window.amaPrefs?.state.thread ?? localStorage.getItem('loom.thread')]||0; } catch {}
   function dress(){
     root.dataset.thread=String(thread);
     if(shuttle)shuttle.setAttribute('aria-label','切换织锦配色，当前'+['莓果','海盐','柿橙'][thread]);
   }
   dress();
+  window.addEventListener('appearance-change',({detail})=>{
+    if(detail.thread!==undefined){thread=Number(detail.thread);dress()}
+  });
   if(shuttle)shuttle.onclick=()=>{
     thread=(thread+1)%3;
     dress();
     if(!reduced.matches)shuttle.animate([{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:360});
-    try{localStorage.setItem('loom.thread',thread)}catch{}
+    if(window.amaPrefs)window.amaPrefs.save('thread',String(thread));
+    else try{localStorage.setItem('loom.thread',thread)}catch{}
   };
 })();
 

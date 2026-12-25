@@ -152,6 +152,7 @@ nav:
 # extra部分
 extra:
   generator: false
+  theme_manifest: themes.json
   notebook_topics:
     - {path: cs, name: 计算机科学, icon: code-xml}
     - {path: ai, name: 人工智能, icon: sparkles}
@@ -181,6 +182,7 @@ extra_css:
   - css/layouts.css
   - css/scenery.css
   - css/editions.css
+  - css/paired.css
 
 # js
 extra_javascript:

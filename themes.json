@@ -1,0 +1,19 @@
+[
+  ["crt", "黑屏", "monitor"],
+  ["pixel", "像素岛", "blocks"],
+  ["post", "航邮", "mail"],
+  ["loom", "织锦", "grid-2x2"],
+  ["cinema", "银幕", "film"],
+  ["index", "索引", "list-ordered"],
+  ["lamp", "夜灯", "lamp"],
+  ["meadow", "花野", "flower-2"],
+  ["prints", "印片", "images"],
+  ["record", "黑胶", "disc-3"],
+  ["paper", "暖纸", "panels-left-right"],
+  ["forest", "松墨", "book-open-text"],
+  ["blue", "蓝图", "square-terminal"],
+  ["lilac", "紫藤", "layout-dashboard"],
+  ["press", "活字", "newspaper"],
+  ["orbit", "星环", "orbit"],
+  ["time", "年轮", "calendar-days"]
+]

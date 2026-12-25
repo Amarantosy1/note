@@ -1,3 +1,4 @@
+import json
 from copy import deepcopy
 from io import StringIO
 from pathlib import Path
@@ -23,6 +24,10 @@ def expanded_config(path: Path) -> Any:
     result["nav"] = expand_nav(result, path.parent)
     result.pop("zensical_nav", None)
     extra = result.get("extra", {})
+    if manifest := extra.get("theme_manifest"):
+        extra["notebook_themes"] = json.loads(
+            (path.parent / manifest).read_text(encoding="utf-8")
+        )
     if topics := extra.get("notebook_topics"):
         extra["notebook"] = notebook_index(
             result["nav"], path.parent / result.get("docs_dir", "docs"), topics
