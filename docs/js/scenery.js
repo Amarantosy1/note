@@ -138,3 +138,152 @@
     try{localStorage.setItem('loom.thread',thread)}catch{}
   };
 })();
+
+// A single monochrome sprite plane. A stride uses distance travelled so the feet
+// stay in contact with the display when the cat changes speed.
+(() => {
+  const strip=document.querySelector('.night-walk');
+  if(!strip)return;
+  const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas=strip.querySelector('canvas'), ctx=canvas.getContext('2d');
+  const sprite=document.createElement('canvas');
+  sprite.width=48;sprite.height=34;
+  const pen=sprite.getContext('2d');
+  const ink='#040404', rim='#dadada';
+  let width=0,height=0, x=0,y=0,tx=0,ty=0,face=1,pace=0,clock=0,wait=0;
+  let shown=false,timer,last,hop=-9,hurry=false,blink=1.4,prints=[],lastStep=0;
+  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+  const mid=()=>Math.floor(height*.54);
+  function target(u,v,called){
+    tx=clamp(Math.round(u*width),22,width-22);
+    ty=clamp(Math.round(v*height),17,height-11);
+    hurry=called;
+    wait=0;
+    if(reduce.matches){face=Math.sign(tx-x)||face;x=tx;y=ty;draw(false)}
+  }
+  function resize(){
+    if(!strip.offsetWidth)return;
+    const size=strip.clientWidth<620?3:strip.clientWidth<1100?4:5;
+    const ratio=width?x/width:.32;
+    width=canvas.width=Math.max(48,Math.floor(strip.clientWidth/size));
+    height=canvas.height=Math.max(34,Math.floor(strip.clientHeight/size));
+    x=clamp(Math.round(width*ratio),22,width-22);y=mid();
+    target(.82,.56,false);
+    prints=[];
+    draw(false);
+  }
+  function box(x,y,w,h,color=ink){
+    pen.fillStyle=color;pen.fillRect(Math.round(x),Math.round(y),w,h);
+  }
+  function draw(walk){
+    ctx.clearRect(0,0,width,height);
+    const jump=reduce.matches?0:Math.max(0,Math.sin(Math.PI*clamp((clock-hop)/.56,0,1)));
+    const bounce=walk?Math.round(Math.sin(pace*2)*.75):0;
+    const eye=clock>blink && clock<blink+.12;
+    pen.clearRect(0,0,48,34);
+    // Tail, hind and fore legs are independent, with the near pair out of phase.
+    for(let i=0;i<15;i++){
+      const curl=Math.round(Math.sin(i*.31+clock*2)*i*.23);
+      box(13-Math.min(i,8)+curl,18-i,3,3);
+    }
+    for(let i=0;i<4;i++){
+      const phase=pace+[Math.PI,0,0,Math.PI][i];
+      const dx=walk?Math.round(Math.sin(phase)*3):(i%2?1:-1);
+      const lift=walk?Math.round(Math.max(0,Math.cos(phase))*3):0;
+      const leg=[14,17,26,29][i];
+      box(leg,22,3,4);
+      box(leg+Math.round(dx/2),24,3,4-lift);
+      box(leg+dx,27-lift,4,2);
+    }
+    box(11,16+bounce,22,8);box(13,14+bounce,18,12);box(15,13+bounce,15,13);
+    const head=bounce+(walk?0:Math.round(Math.sin(clock*2)*.6));
+    // Stepped ear tips, cheeks and a pair of white eyes.
+    for(let i=0;i<6;i++){
+      box(25,4+i+head,i+1,1);box(41-i,4+i+head,i+1,1);
+    }
+    box(25,9+head,17,11);box(24,12+head,19,6);box(27,19+head,13,3);
+    for(const mark of prints){
+      ctx.fillStyle='rgba(255,255,255,'+Math.max(0,.36-(clock-mark.t)*.16)+')';
+      ctx.fillRect(mark.x,mark.y,2,1);
+      ctx.fillRect(mark.x+1,mark.y-1,1,1);
+    }
+    const cx=Math.round(x),cy=Math.round(y-6*jump);
+    ctx.save();
+    ctx.translate(cx,cy);ctx.scale(face,1);
+    // Tint a copy, then dilate it by exactly one screen cell for the outline.
+    pen.globalCompositeOperation='source-in';box(0,0,48,34,rim);
+    for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) ctx.drawImage(sprite,-24+dx,-17+dy);
+    box(0,0,48,34,ink);
+    pen.globalCompositeOperation='source-over';
+    for(const left of [28,36]){
+      if(eye)box(left,15+head,4,1,'white');
+      else{
+        box(left,12+head,4,5,'white');
+        box(left+1,11+head,2,7,'white');
+        box(left+(walk?2:1),13+head,2,3);
+      }
+    }
+    box(26,8+head,1,2,'#8e8e8e');box(40,8+head,1,2,'#8e8e8e');
+    box(16,15+bounce,5,1,'#5d5d5d');
+    if(!walk)box(33,18+head,2,1,'#aaa');
+    ctx.drawImage(sprite,-24,-17);
+    ctx.restore();
+    if(hurry){
+      ctx.fillStyle='#eee';ctx.fillRect(tx-2,ty,5,1);ctx.fillRect(tx,ty-2,1,5);
+    }
+  }
+  function frame(){
+    const now=performance.now(),dt=Math.min(.1,(now-last)/1000);
+    last=now;clock+=dt;
+    if(clock>blink+.12)blink=clock+1.6+Math.random()*3;
+    if(wait>0){
+      wait-=dt;
+      if(wait<=0){
+        target(x>width/2?.12+Math.random()*.28:.6+Math.random()*.3,.4+Math.random()*.3,false);
+      }
+      draw(false);
+      return;
+    }
+    const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+    if(d<.5){
+      wait=1.2+Math.random()*1.5;
+      if(hurry)hop=clock;
+      hurry=false;
+      draw(false);
+      return;
+    }
+    if(Math.abs(dx)>.5)face=Math.sign(dx);
+    const step=Math.min(d,(hurry?39:16)*dt);
+    x+=dx*step/d;y+=dy*step/d;
+    pace+=step*Math.PI/8;
+    if(pace-lastStep>Math.PI){
+      lastStep=pace;
+      prints.push({x:Math.round(x-12*face),y:Math.round(y+12),t:clock});
+    }
+    prints=prints.filter(p=>clock-p.t<2.3);
+    draw(true);
+  }
+  function sync(){
+    clearInterval(timer);
+    if(!shown||document.hidden||root.dataset.style!=='crt')return;
+    resize();
+    if(!reduce.matches){last=performance.now();timer=setInterval(frame,50)}
+  }
+  strip.onclick=e=>{
+    const r=strip.getBoundingClientRect();
+    if(!e.detail)return target(x>width/2?.24:.76,.52,true);
+    const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
+    if(Math.abs(u*width-x)<20&&Math.abs(v*height-y)<14){
+      hop=clock;face*=-1;wait=1.2;hurry=false;draw(false);
+    }else target(u,v,true);
+  };
+  strip.onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();target(e.key==='ArrowLeft'?0:1,.54,true);
+    }
+  };
+  new ResizeObserver(sync).observe(strip);
+  new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;sync()}).observe(strip);
+  document.addEventListener('visibilitychange',sync);
+  reduce.addEventListener('change',sync);
+})();
