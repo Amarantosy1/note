@@ -142,7 +142,7 @@ body:has(.notebook) .md-grid { max-width: 58rem; }
 .md-nav__source { padding: .8rem; background: var(--wash); color: var(--ink); }
 
 /* Theme picker, independent of the native light / dark switch. */
-.style-trigger { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; cursor: pointer; }
+.style-trigger { border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; cursor: pointer; }
 .style-trigger svg { width: 1.05rem; height: 1.05rem; }
 .style-trigger:hover { color: var(--link); }
 #style-list {

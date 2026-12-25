@@ -76,7 +76,7 @@
         if (!key) return;
         select(key);
         window.amaPrefs?.save('style',key);
-        list.hidePopover();
+        if(list.matches(':popover-open'))list.hidePopover();
         trigger.focus();
       };
     })();
