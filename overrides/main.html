@@ -20,7 +20,7 @@
 {% endblock %}
 
 {% block extrahead %}
-  <script src="{{ 'js/theme-sync.js' | url }}?v=1" data-notebook data-styles="{% for key,name,icon in config.extra.notebook_themes %}{{ key }}{% if not loop.last %} {% endif %}{% endfor %}"></script>
+  <script src="{{ 'js/theme-sync.js' | url }}?v=cloud1" data-notebook data-styles="{% for key,name,icon in config.extra.notebook_themes %}{{ key }}{% if not loop.last %} {% endif %}{% endfor %}"></script>
   <script>document.documentElement.dataset.style ||= 'paper'</script>
 {% endblock %}
 
@@ -61,7 +61,8 @@
       window.addEventListener('resize', place);
       const palette = document.querySelector('form[data-md-component="palette"]');
       palette.addEventListener('change', e => {
-        if (e.target.name==='__palette') window.amaPrefs?.save('mode',e.target.dataset.mdColorScheme==='slate'?'dark':'light');
+        const mode=e.target.dataset.mdColorScheme==='slate'?'dark':'light';
+        if (e.target.name==='__palette' && window.amaPrefs?.state.mode!==mode) window.amaPrefs?.save('mode',mode);
       });
       window.addEventListener('appearance-change', ({detail}) => {
         if (detail.style && detail.style!==document.documentElement.dataset.style) select(detail.style);
