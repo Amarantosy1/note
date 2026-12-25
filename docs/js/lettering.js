@@ -22,6 +22,7 @@
   function title(node,i=0){
     const delay=i*34;
     switch(root.dataset.style){
+      case 'island':return animate(node,[{opacity:0,translate:'0 -.3em',filter:'blur(7px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],460,delay);
       case 'cinema':return animate(node,[{clipPath:'inset(50% 0)'},{clipPath:'inset(0 0)'}],470,delay);
       case 'index':return animate(node,[{opacity:.1,translate:'.6em 0'},{opacity:1,translate:'0 0'}],330,delay);
       case 'lamp':return animate(node,[{color:'var(--accent)',textShadow:'0 0 .5em #ffac55'},{}],590,delay);
@@ -47,6 +48,7 @@
       const side=i%2?1:-1;
       const play=(frames,ms,step,rank=i,easing)=>animate(el,frames,ms,rank*step,easing);
       switch(root.dataset.style){
+        case 'island':play([{opacity:0,translate:(3-i)*.68+'em -.45em',scale:'.35',filter:'blur(6px)'},{translate:'0 .045em',scale:'1.05',offset:.76},{translate:'0 0',scale:'1'}],640,38,Math.abs(i-3));break;
         case 'cinema':play([{opacity:0,transform:turn(-83),translate:'0 .55em'},{transform:'none',translate:'0 0'}],550,42);break;
         case 'index':play([{opacity:.12,translate:(i-3)*.16+'em 0'},{opacity:1,translate:'0 0'}],620,25,Math.abs(i-3));break;
         case 'lamp':play([{}, {color:'var(--accent)',textShadow:'0 0 .22em #ffac55'},{}],620,52,glyphs.length-i-1,'ease-in-out');break;

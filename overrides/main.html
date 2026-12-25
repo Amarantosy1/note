@@ -20,7 +20,7 @@
 {% endblock %}
 
 {% block extrahead %}
-  <script src="{{ 'js/theme-sync.js' | url }}?v=cloud1" data-notebook data-styles="{% for key,name,icon in config.extra.notebook_themes %}{{ key }}{% if not loop.last %} {% endif %}{% endfor %}"></script>
+  <script src="{{ 'js/theme-sync.js' | url }}?v=isle1" data-notebook data-styles="{% for key,name,icon in config.extra.notebook_themes %}{{ key }}{% if not loop.last %} {% endif %}{% endfor %}"></script>
   <script>document.documentElement.dataset.style ||= 'paper'</script>
 {% endblock %}
 

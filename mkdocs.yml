@@ -183,6 +183,7 @@ extra_css:
   - css/scenery.css
   - css/editions.css
   - css/paired.css
+  - css/island.css
 
 # js
 extra_javascript:
@@ -192,3 +193,4 @@ extra_javascript:
   - js/lettering.js
   - js/notebook.js
   - js/morph-cat.js
+  - js/island.js

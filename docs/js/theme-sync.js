@@ -181,6 +181,7 @@
     try{document.cookie=marker+'='+name+'; Domain=amarantosy.com; Path=/; Max-Age='+age+'; SameSite=Lax; Secure'}catch{}
   }
   function shape(){
+    if(root.dataset.style==='island')return 'inset(2% 43% 93% 43% round 80px)';
     if(['crt','pixel'].includes(root.dataset.style))return 'inset(50% 0)';
     if(['press','index','record','post','prints'].includes(root.dataset.style))return 'inset(0 100% 0 0)';
     return 'circle(0% at 50% 50%)';
