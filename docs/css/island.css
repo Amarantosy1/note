@@ -1,30 +1,20 @@
-/* 灵动岛 · the same activity, wallpaper and type rhythm on both sites. */
-[data-choice=island] i{background:linear-gradient(145deg,#78dcff,#d5f5ff 37%,#c9b3fc 70%,#ffad86)}
-[data-choice=island] i:before{inset:10% 28% 70%;background:#050509;border-radius:50px}
-[data-choice=island] i:after{inset:48% 11% 11%;background:linear-gradient(90deg,#fff9 47%,transparent 47% 53%,#fff9 53%);border-radius:5px}
+/* 灵动岛 · flat canvas, frosted surfaces shared by both sites. */
+[data-choice=island] i{background:var(--paper);box-shadow:inset 0 0 0 1px #80808044}
+[data-choice=island] i:before{inset:10% 28% 70%;background:#151517;border-radius:50px;box-shadow:inset 0 0 0 1px #ffffff42}
+[data-choice=island] i:after{inset:48% 11% 11%;background:linear-gradient(90deg,#93939740 47%,transparent 47% 53%,#93939740 53%);border-radius:5px}
 .live-island{display:none}
 html[data-style=island]{
-  --paper:#e8efff;--ink:#10182e;--accent:#164cdc;--line:#27385925;--wash:#e1ebff;--muted:#4c5778;--solid:#fafaff;
-  --glass:#ffffff86;--rim:#fffd;--smoke:#29376414;--halo:#fff8;
-  --wall:
-    radial-gradient(ellipse 110% 103% at 116% -30%,transparent 70%,#fff9 75%,#fffa 75.5%,#70a4ff5c 76%,transparent 84%),
-    radial-gradient(ellipse 93% 124% at -19% 88%,#4f82ff9e 15%,#69c7ff9d 35%,#84ffffa1 43%,#e3ffffb8 49%,#fff 49.4%,#ffffff24 49.7%,transparent 54%),
-    radial-gradient(ellipse 90% 98% at 114% 101%,#f97d9a 1%,#ffa689 22%,#ffdfc3ad 35%,#fff9 40%,#fff9 40.3%,#ff9e8a38 41%,transparent 54%),
-    radial-gradient(ellipse 94% 110% at 99% 120%,#8a6bf3 10%,#9383ff9e 51%,#f8e8ffb0 59%,#fffa 59.3%,transparent 60%),
-    radial-gradient(ellipse at 48% 19%,#f8fcff 3%,#def5ff70 50%,transparent 70%),
-    linear-gradient(121deg,#69bafa,#9cdaff 17%,#cbdaff 43%,#c599fd 78%,#ffae94);
+  --paper:#fff;--ink:#151517;--accent:#1756ce;--line:#15151a1c;--wash:#f1f1f3;--muted:#616167;--solid:#fff;
+  --glass:linear-gradient(155deg,#ffffffb8,transparent 54%,#ffffff45),#ededf0b8;
+  --rim:#16161c14;--smoke:#16161e0d;--halo:#fff;
   &:is([data-mode=dark],:has(body[data-md-color-scheme=slate])){
-    --paper:#0f162b;--ink:#f6f8ff;--muted:#c0c8e0;--accent:#90d6ff;--line:#e1eaff30;--wash:#263253;--solid:#171e34;
-    --glass:#0c112882;--rim:#d5deff3d;--smoke:#01061538;--halo:#22285642;
-    --wall:
-      radial-gradient(ellipse 97% 113% at -19% 98%,#00183c 20%,#104bca 35%,#1874e7 41%,#5ddec9a6 45%,#9cfffaba 45.2%,#23adff10 46%,transparent 55%),
-      radial-gradient(ellipse 96% 104% at 116% 95%,#130b36 26%,#7d3ca6 40%,#ff887064 45%,#ffd39fa8 45.5%,#b048bc38 46%,transparent 54%),
-      radial-gradient(ellipse 80% 110% at 99% 126%,#1d0a4b 27%,#352ba8 59%,#8d83ff 65%,#927eff19 66%,transparent 79%),
-      radial-gradient(ellipse at 50% 24%,#080b17,#121c42 61%,#2b4089);
+    --paper:#000;--ink:#f7f7f8;--muted:#b8b8c0;--accent:#91caff;--line:#ffffff24;--wash:#202022;--solid:#232325;
+    --glass:linear-gradient(155deg,#fff1,transparent 54%,#ffffff06),#242427a8;
+    --rim:#ffffff21;--smoke:#0005;--halo:#ffffff1f;
+    .piece .screen{--sheet:#ffffff14;--shadow:#0003;color:var(--ink)}
   }
   background:var(--paper);
   body{isolation:isolate;background:transparent;color:var(--ink)}
-  body::before{content:"";position:fixed;pointer-events:none;z-index:-1;inset:0;background:var(--wall);background-size:100% 100%}
   body[data-md-color-scheme]{--ink:inherit;--paper:inherit;--wash:inherit;--accent:inherit;--link:var(--accent);--muted:inherit;--line:inherit}
   :is(.projects,.picks,.md-typeset :is(h1,h2,h3),.entry){scroll-margin-top:102px}
   :is(.hero,.cover){text-align:center;border:0;padding:clamp(45px,7.3vh,100px) 0 clamp(44px,7.2vh,94px)}
@@ -36,7 +26,6 @@ html[data-style=island]{
   .actions a,.notebook .random{font-size:15px;line-height:1.5;border-radius:50px;padding:12px 22px;font-weight:560;transition:scale .32s cubic-bezier(.25,.8,.3,1.55)}
   .notebook .random{margin-top:23px}
   .notebook .random,.actions .primary{background:var(--ink);color:var(--paper);box-shadow:0 4px 12px var(--smoke)}
-  .actions .mail{background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim)}
   :is(.actions a,.random):hover{scale:1.055}
   .actions .mail svg:last-child{display:none}
   body:not([data-md-color-scheme]){width:min(91%,1170px)}
@@ -51,12 +40,13 @@ html[data-style=island]{
   .projects h2,.picks h2,.notebook .list-head h2{font-size:21px;font-weight:670;letter-spacing:-.038em}
   .projects h2,.picks h2{margin:0 0 14px 12px}
   .works{gap:20px}
-  :is(.piece,.picks .item,.subjects,.recent,.section-notes){
-    background:var(--glass);border:1px solid var(--rim);backdrop-filter:blur(24px) saturate(135%);
-    box-shadow:inset 0 1px 1px var(--halo),0 10px 28px var(--smoke),0 2px 6px var(--smoke)
+  :is(.piece,.picks .item,.subjects,.recent,.section-notes,.actions .mail){
+    background:var(--glass);border:1px solid var(--rim);
+    -webkit-backdrop-filter:blur(24px) saturate(135%);backdrop-filter:blur(24px) saturate(135%);
+    box-shadow:inset 0 1px 1px var(--halo),inset 0 -1px 1px var(--rim),0 12px 32px -6px var(--smoke),0 2px 6px var(--smoke)
   }
   .works .piece{--curve:35px;--frame:14px;color:var(--ink);transition:translate .3s,box-shadow .3s}
-  .piece .screen{border-radius:23px;background:linear-gradient(138deg,color-mix(in srgb,var(--c) 8%,white),#fff);color:var(--d)}
+  .piece .screen{border-radius:23px;background:linear-gradient(135deg,color-mix(in srgb,var(--paint) 10%,transparent),#ffffff08);box-shadow:inset 0 0 0 1px var(--rim);color:var(--d)}
   .byline .work strong{font-size:20px;letter-spacing:-.03em}
   .piece .work span,.picks .item span{border-radius:50%}
   .piece .zoom{color:var(--ink);border-color:var(--line);border-radius:50px}
@@ -94,7 +84,6 @@ html[data-style=island]{
   .entries .entry{min-height:3.14rem}
   .entries .entry .note-name{font-size:16px;font-weight:540}
   .entries .entry .tag{border-radius:22px;padding:4px 11px;background:var(--glass);color:var(--ink)}
-  body[data-md-color-scheme]:not(:has(.notebook))::before{opacity:.15}
   .md-typeset h1{font-weight:720}
   @media(max-width:1120px){
     .md-header__title{font-size:0}
@@ -151,7 +140,7 @@ html[data-style=island]{
 
 .isle-shade{
   pointer-events:none;position:fixed;inset:0;z-index:6;opacity:0;
-  background:#06142c22;backdrop-filter:blur(5px);transition:opacity .26s ease-out;
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);transition:opacity .26s ease-out;
   mask-image:linear-gradient(#000 0 min(55vh,460px),transparent 100%)
 }
 .live-island.expanded+.isle-shade{opacity:1}
@@ -170,15 +159,20 @@ html[data-style=island] .live-island{
   & *{box-sizing:border-box}
   & :is(button,a){cursor:pointer;color:inherit;border:0;background:none;margin:0;height:auto;min-height:0;font:inherit;text-decoration:none;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0;transition:background-color .2s}
   & :focus-visible{outline:2px solid #5ce6c0;outline-offset:-3px}
-  .isle-core,.isle-orb{pointer-events:auto;background:#050506;color:white;box-shadow:0 6px 18px #07152c26,0 1px 3px #0002,inset 0 1px #ffffff18}
+  .isle-core,.isle-orb{
+    pointer-events:auto;color:#fff;
+    background:linear-gradient(165deg,#ffffff12,transparent 46%,#ffffff06),#111113ed;
+    -webkit-backdrop-filter:blur(32px) saturate(155%);backdrop-filter:blur(32px) saturate(155%);
+    box-shadow:inset 0 1px 1px #ffffff38,inset 0 0 0 1px #ffffff1f,0 2px 5px #0001,0 10px 28px -5px #0003
+  }
   .isle-core{
     position:relative;z-index:1;overflow:hidden;width:var(--compact);border-radius:calc(var(--size)/2);
     transition:width .31s .04s cubic-bezier(.36,.04,.18,1),border-radius .3s,translate .42s var(--spring),transform .25s var(--spring);
   }
   &.has-live .isle-core{width:var(--live)}
   .isle-toggle{width:100%;height:var(--size);gap:12px;padding:0 17px 0 9px;touch-action:none;border-radius:40px}
-  .isle-icon{height:calc(var(--size) - 14px);aspect-ratio:1;display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(150deg,#c7fbff,#8a9eff 57%,#edbbfd)}
-  .isle-icon morph-cat{display:block;width:82%;height:82%;line-height:0}
+  .isle-icon{height:calc(var(--size) - 14px);aspect-ratio:1;display:grid;place-items:center;flex:none}
+  .isle-icon morph-cat{display:block;width:96%;height:96%;line-height:0}
   .isle-label{flex:1;text-align:center;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.01em;font-variant-numeric:tabular-nums;font-size:16px}
   &.has-live .isle-label{font-size:14px}
   .isle-meter{height:22px;display:flex;align-items:center;justify-content:center;gap:2px;flex:none}
@@ -190,16 +184,16 @@ html[data-style=island] .live-island{
   .isle-list{position:relative;max-height:min(33dvh,265px,max(56px,100dvh - 265px));overflow:auto;overscroll-behavior:contain;padding:0 12px;scrollbar-width:thin}
   .isle-list :is(button,a){width:100%;padding:12px 9px;gap:12px;border-radius:12px;justify-content:start;min-height:44px;text-align:left}
   .isle-list strong{font-weight:540;font-size:15px;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-  .isle-list span{font-size:12px;font-variant-numeric:tabular-nums;color:#93939d}
+  .isle-list span{font-size:12px;font-variant-numeric:tabular-nums;color:#b7b7bd}
   .isle-list .isle-indent{padding-left:24px;color:#c8c8cf}
   .isle-list [aria-current]{color:#6af4cc}
-  .isle-list :is(a,button):hover{background:#222225}
+  .isle-list :is(a,button):hover{background:#ffffff14}
   .isle-actions,.isle-tabs{display:flex;align-items:center;gap:7px;padding:7px 15px}
   .isle-actions{padding:12px 16px 16px}
-  :is(.isle-tabs,.isle-actions) :is(button,a){flex:1;min-width:0;border-radius:40px;font-size:14px;padding:10px 1px;background:#242427}
+  :is(.isle-tabs,.isle-actions) :is(button,a){flex:1;min-width:0;border-radius:40px;font-size:14px;padding:10px 1px;background:#ffffff17}
   .isle-tabs button{background:transparent;color:#b5b5c1}
-  .isle-tabs button[aria-pressed=true]{background:#36363a;color:white}
-  .isle-actions :is(button,a):hover{background:#444449}
+  .isle-tabs button[aria-pressed=true]{background:#ffffff26;color:white}
+  .isle-actions :is(button,a):hover{background:#ffffff30}
   .isle-actions :last-child{background:#a1fdeb;color:#072e2b}
   .isle-actions :last-child:hover{background:#ddfff8}
   .isle-orb{
@@ -243,27 +237,27 @@ html[data-style=island] .live-island{
     width:36px;height:36px;flex:none;gap:6px;border:0;box-shadow:none;border-radius:50%;padding:0;color:#d6d8df;
     background:none;transition:color .22s,background-color .22s,scale .3s var(--spring)
   }
-  .isle-tools .isle-account{width:auto;min-width:36px;border-radius:24px;padding:0 9px;background:#202125;color:#f6f8fb;font-weight:620;font-size:13px}
+  .isle-tools .isle-account{width:auto;min-width:36px;border-radius:24px;padding:0 9px;background:#ffffff14;color:#f6f8fb;font-weight:620;font-size:13px}
   .isle-tools .isle-account[aria-label="Studio"]{color:#90fbd9}
-  :is(.isle-tools,.isle-find) :is(button,a):hover,.isle-tools [aria-pressed=true]{color:#98ffdd;background:#2b2d30;scale:1.045}
+  :is(.isle-tools,.isle-find) :is(button,a):hover,.isle-tools [aria-pressed=true]{color:#98ffdd;background:#ffffff20;scale:1.045}
   .isle-tools :is(button,a):active{scale:.92}
   .isle-tools .isle-drawer{display:none}
-  .isle-find{display:flex;align-items:center;gap:9px;margin:7px 14px 6px;padding:0 10px 0 14px;height:42px;border-radius:24px;background:#212226;color:#a4a7b4;transition:background .22s,box-shadow .22s}
-  .isle-find:focus-within{background:#282b30;box-shadow:inset 0 0 0 1.5px #8af4d28c}
+  .isle-find{display:flex;align-items:center;gap:9px;margin:7px 14px 6px;padding:0 10px 0 14px;height:42px;border-radius:24px;background:#ffffff14;color:#a4a7b4;transition:background .22s,box-shadow .22s}
+  .isle-find:focus-within{background:#ffffff1c;box-shadow:inset 0 0 0 1.5px #8af4d28c}
   .isle-query{min-width:0;flex:1;width:100%;font-weight:450;font-size:16px;font-family:inherit;color:white;letter-spacing:0;outline:none!important;background:transparent;border:0;padding:0;height:100%;box-shadow:none}
   .isle-query::placeholder{color:#aaaebc}
   .isle-find kbd{white-space:nowrap;color:#b7b9c3;border:none;font:550 12px/1.5 system-ui;background:#35363e;box-shadow:none;border-radius:8px;padding:3px 7px}
   .isle-find .isle-clear{height:30px;width:30px}
   .isle-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow-y:auto;overscroll-behavior:contain;padding:9px 15px 17px;max-height:calc(87dvh - 108px)}
-  .isle-themes button{display:flex;justify-content:start;gap:9px;border-radius:24px;width:100%;height:41px;padding:0 12px;color:#eeeef3;background:#1d1e21;font-size:14px}
+  .isle-themes button{display:flex;justify-content:start;gap:9px;border-radius:24px;width:100%;height:41px;padding:0 12px;color:#eeeef3;background:#ffffff12;font-size:14px}
   .isle-themes button:before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(145deg,#fff6,transparent 60%,#0001),var(--chip);box-shadow:inset 0 0 0 1px #ffffff24}
-  .isle-themes button:hover{background:#303136}
-  .isle-themes button[aria-pressed=true]{background:#173933;color:#a3ffe3}
+  .isle-themes button:hover{background:#ffffff20}
+  .isle-themes button[aria-pressed=true]{background:#48dfbc2b;color:#a3ffe3}
   .isle-themes button[aria-pressed=true]:before{background:radial-gradient(circle,#173933 31%,var(--chip) 35%)}
   & [hidden]{display:none!important}
   .isle-list.isle-results{margin:8px 0 12px;min-height:64px;max-height:min(54dvh,380px);color:#dddfe6;padding:6px 15px;font-size:14px}
   .isle-results span{flex:none}
-  .isle-results [aria-current]{background:#1c332d}
+  .isle-results [aria-current]{background:#48dfbc20}
   .isle-list :is(a,button){box-shadow:none}
   .isle-content{overflow:auto;overscroll-behavior:contain;max-height:calc(90dvh - 110px)}
   #isle-body{opacity:0;visibility:hidden;position:absolute;width:100%;transition:opacity .13s,visibility 0s .14s}
@@ -296,4 +290,4 @@ html[data-style=island] .live-island{
   .isle-shade,.live-island *,.live-island #isle-body{transition:none!important;animation:none!important}
 }
 html[data-style=island] body:has(:is(#__search,#__drawer):checked,dialog[open],#style-list:popover-open) .live-island{visibility:hidden}
-@media print{.live-island,html[data-style=island] body:before{display:none!important}}
+@media print{.live-island{display:none!important}}
