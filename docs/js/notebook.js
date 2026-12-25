@@ -33,9 +33,11 @@
     const pages = Math.ceil(filtered.length / size);
     page = Math.min(pages, Math.max(1, Number(location.hash.match(/^#page-(\d+)$/)?.[1] || 1)));
     notes.forEach(note => note.hidden = true);
-    filtered.slice((page - 1)*size, page*size).forEach(note => {
+    const visible = filtered.slice((page - 1)*size, page*size);
+    visible.forEach(note => {
       note.hidden = false;
     });
+    heading.dispatchEvent(new CustomEvent("notes-render", {detail:visible}));
     pager.hidden = pages <= 1;
     pager.querySelector('span').textContent = page + ' / ' + pages;
     prev.disabled = page === 1;

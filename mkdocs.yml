@@ -179,10 +179,14 @@ extra_css:
   - css/glightbox-overrides.css
   - css/home.css
   - css/layouts.css
+  - css/scenery.css
+  - css/editions.css
 
 # js
 extra_javascript:
   - vendor/glightbox/glightbox.min.js
   - js/glightbox-init.js
+  - js/scenery.js
+  - js/lettering.js
   - js/notebook.js
   - js/morph-cat.js

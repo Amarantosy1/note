@@ -6,9 +6,12 @@
 <div class="md-content notebook" data-md-component="content">
   <section class="cover" id="__skip" tabindex="-1">
     <div>
-      <h1><span class="shell-prompt" aria-hidden="true">{% include ".icons/lucide/square-terminal.svg" %}</span>{{ page.meta.title }}<em>.</em></h1>
+      <h1 aria-label="{{ page.meta.title | e }}"><span class="shell-prompt" aria-hidden="true">{% include ".icons/lucide/square-terminal.svg" %}</span><span class="words" aria-hidden="true">{% for ch in page.meta.title %}<i>{{ ch | e }}</i>{% endfor %}</span><em aria-hidden="true">.</em></h1>
       <a class="random" href="{{ index.notes[0].url }}">{% include ".icons/lucide/shuffle.svg" %} 随机读一篇</a>
     </div>
+    <button type="button" class="perch" aria-label="摸摸像素小猫"><morph-cat pixel aria-hidden="true"></morph-cat></button>
+    <button type="button" class="postage" aria-label="摸摸邮票小猫"><morph-cat aria-hidden="true"></morph-cat></button>
+    <button type="button" class="shuttle" aria-label="切换织锦配色"><i></i><i></i><i></i></button>
     <nav class="orbit" aria-label="主题快捷入口">
       <span class="core">{% include ".icons/lucide/brain.svg" %}</span>
       {% for topic in topics %}
