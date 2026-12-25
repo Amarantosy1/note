@@ -72,15 +72,22 @@ html[data-style=crt]{
   background-color:#000;background-image:var(--pixels);background-attachment:fixed;
   body{background:transparent;color:#f4f4f4}
   .night-walk{
-    position:relative;display:block;width:100%;height:clamp(186px,24vh,265px);border:none;border-radius:0;
+    position:relative;display:block;width:100%;height:clamp(78px,11vh,126px);border:none;border-radius:0;
     margin:0;background:none;padding:0;cursor:crosshair;touch-action:manipulation;overflow:hidden
   }
-  .night-walk canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .roaming-cat{
+    z-index:4;position:fixed;top:0;left:0;pointer-events:none!important;image-rendering:pixelated;
+    max-width:none;max-height:none;will-change:transform;transition:opacity .2s;
+  }
+  .roaming-cat.passing{opacity:.5}
+  .roaming-cat[data-action=jump]{opacity:.84}
+  body:has(dialog[open],#style-list:popover-open,#__search:checked,#__drawer:checked) .roaming-cat{visibility:hidden}
+  @media print{.roaming-cat{display:none}}
   .night-walk:focus-visible{outline:2px dashed #fff;outline-offset:-4px}
   :is(.hero,.cover) h1{
     font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:800;color:#fff;letter-spacing:-.07em;
     mask-image:repeating-linear-gradient(0deg,#000a 0 1px,#000 1px 4px),repeating-linear-gradient(90deg,#000c 0 1px,#000 1px 4px);
     mask-composite:intersect
   }
-  @media(max-width:680px){.night-walk{height:154px}}
+  @media(max-width:680px){.night-walk{height:58px}}
 }

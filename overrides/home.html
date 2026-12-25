@@ -5,7 +5,7 @@
 {% set index = config.extra.notebook %}
 <div class="md-content notebook" data-md-component="content">
   <section class="cover" id="__skip" tabindex="-1">
-    <button class="night-walk" type="button" aria-label="召唤小猫，左右方向键移动"><canvas aria-hidden="true"></canvas></button>
+    <button class="night-walk" type="button" aria-label="召唤小猫，方向键移动"><canvas aria-hidden="true"></canvas></button>
     <div>
       <h1 aria-label="{{ page.meta.title | e }}"><span class="shell-prompt" aria-hidden="true">{% include ".icons/lucide/square-terminal.svg" %}</span><span class="words" aria-hidden="true">{% for ch in page.meta.title %}<i>{{ ch | e }}</i>{% endfor %}</span><em aria-hidden="true">.</em></h1>
       <a class="random" href="{{ index.notes[0].url }}">{% include ".icons/lucide/shuffle.svg" %} 随机读一篇</a>
